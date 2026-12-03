@@ -18,7 +18,7 @@ jobs:
       - uses: https://git.derwitt.site/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: setup uv
-        uses: https://git.derwitt.site/actions/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        uses: https://git.derwitt.site/actions/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: install yamllint
         run: |
@@ -39,7 +39,7 @@ jobs:
       - uses: https://git.derwitt.site/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: setup uv
-        uses: https://git.derwitt.site/actions/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        uses: https://git.derwitt.site/actions/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: lint
         uses: https://git.derwitt.site/actions/ansible-lint@b5609548ec49df35aabb89b6cb71de8f398cd195 # v26.11.1
