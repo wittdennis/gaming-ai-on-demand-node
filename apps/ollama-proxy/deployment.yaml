@@ -30,12 +30,17 @@ spec:
               containerPort: 8443
               protocol: TCP
           env:
-            # Read once at startup, since Caddy substitutes it while parsing: rotating the
+            # Read once at startup, since Caddy substitutes them while parsing: rotating a
             # token in Vault needs a pod restart to take effect.
             - name: OLLAMA_PROXY_TOKEN
               valueFrom:
                 secretKeyRef:
                   name: ollama-proxy-token
+                  key: token
+            - name: OLLAMA_PROXY_TOKEN_AGENTGATEWAY
+              valueFrom:
+                secretKeyRef:
+                  name: ollama-proxy-agentgateway-token
                   key: token
             # Caddy writes its state under these; both point at writable emptyDirs so the
             # root filesystem can stay read-only.
