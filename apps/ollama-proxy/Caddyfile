@@ -14,13 +14,9 @@
 		@health path /healthz
 		respond @health "ok" 200
 
-		# {$VAR} substitutes at parse time from the environment, so the tokens reach Caddy
-		# without being written to a ConfigMap. Matcher lines are ANDed: a request is rejected
-		# only when it carries neither token.
-		@unauthorized {
-			not header Authorization "Bearer {$OLLAMA_PROXY_TOKEN}"
-			not header Authorization "Bearer {$OLLAMA_PROXY_TOKEN_AGENTGATEWAY}"
-		}
+		# {$VAR} substitutes at parse time from the environment, so the token reaches Caddy
+		# without being written to a ConfigMap.
+		@unauthorized not header Authorization "Bearer {$OLLAMA_PROXY_TOKEN}"
 		respond @unauthorized 401
 
 		reverse_proxy ollama:11434 {

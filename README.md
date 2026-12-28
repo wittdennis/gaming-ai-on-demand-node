@@ -170,8 +170,8 @@ prerequisites for a from-scratch rebuild:
    validation key of Vault's `jwt-otter` auth mount. A fresh k3s install
    generates a new key, and until it is pinned no secret syncs.
 3. The secrets the workloads read, under this cluster's Vault mount:
-   `ollama-proxy/token`, `ollama-proxy/tls`, `mogenius-operator/api-key` and
-   `mogenius-operator/valkey/credentials`.
+   `ollama-proxy/agentgateway-token`, `ollama-proxy/tls`,
+   `mogenius-operator/api-key` and `mogenius-operator/valkey/credentials`.
 4. A reachable Vault, since the endpoint cannot serve without its token and
    certificate.
 
