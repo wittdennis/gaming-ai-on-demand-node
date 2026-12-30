@@ -3,12 +3,27 @@ roles: []
 
 collections:
   - name: community.general
+    type: git
+    source: https://github.com/ansible-collections/community.general.git
     version: 14.1.0
   - name: k3s.orchestration
     type: git
     version: 1.3.0
     source: https://github.com/k3s-io/k3s-ansible.git
-  - name: ansible.utils
-    version: 6.1.1
+  # Tags with a v prefix need the URL as name, or ansible-galaxy fails once the collection is installed.
+  - name: https://github.com/ansible-collections/ansible.utils.git
+    type: git
+    version: v6.1.1
   - name: kubernetes.core
+    type: git
+    source: https://github.com/ansible-collections/kubernetes.core.git
     version: 7.0.0
+  # Dependencies of the collections above. ansible-galaxy resolves unlisted ones through Galaxy.
+  - name: ansible.posix
+    type: git
+    source: https://github.com/ansible-collections/ansible.posix.git
+    version: 2.2.2
+  - name: community.library_inventory_filtering_v1
+    type: git
+    source: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    version: 1.1.5
